@@ -1,0 +1,28 @@
+# ShopMax - URL Rewriting
+
+# Enable RewriteEngine
+RewriteEngine On
+
+# RewriteBase for subdirectory
+RewriteBase /EcommerceWeb/
+
+# If the request is for a real file or directory, skip rewriting
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rewrite all other URLs to index.php
+RewriteRule ^(.*)$ index.php/$1 [L]
+
+# Prevent access to sensitive directories
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect config files
+<FilesMatch "^(config|database|\.env)">
+    Order deny,allow
+    Allow from all
+</FilesMatch>
